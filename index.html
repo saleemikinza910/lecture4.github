@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kinza Saleemi | Software Engineering Portfolio</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #f8faff 0%, #eef2ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* animated background blobs */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.05));
+            border-radius: 50%;
+            top: -100px;
+            left: -80px;
+            z-index: 0;
+            filter: blur(70px);
+            animation: floatBlob 12s infinite alternate ease-in-out;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.12), rgba(99, 102, 241, 0.02));
+            border-radius: 50%;
+            bottom: -120px;
+            right: -60px;
+            z-index: 0;
+            filter: blur(80px);
+            animation: floatBlob2 14s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+            100% { transform: translate(60px, 40px) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes floatBlob2 {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(-50px, -60px) scale(1.3); opacity: 0.7; }
+        }
+
+        /* main card container */
+        .profile-container {
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* main card */
+        .student-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .student-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 55px -15px rgba(79, 70, 229, 0.3);
+        }
+
+        /* header section with gradient */
+        .card-header {
+            background: linear-gradient(135deg, #1E1E4B 0%, #2A2A72 35%, #3A0CA3 100%);
+            padding: 2.2rem 2.5rem 1.8rem 2.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.96);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 80%);
+        }
+
+        .university-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .student-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0.5rem 0 0.2rem;
+            line-height: 1.2;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .student-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .semester-chip {
+            background: #FFD166;
+            color: #1E1E4B;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* main content */
+        .card-content {
+            padding: 2rem 2.5rem;
+            background: #ffffff;
+        }
+
+        /* identity grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: #F9FAFF;
+            padding: 1.5rem;
+            border-radius: 2rem;
+            border: 1px solid #eef2ff;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(125deg, #EEF2FF, #FFFFFF);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #4f46e5;
+            box-shadow: 0 6px 12px -8px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-text h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c6f93;
+            margin-bottom: 4px;
+        }
+
+        .info-text p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .info-text .dept-highlight {
+            color: #4f46e5;
+            font-weight: 800;
+        }
+
+        /* bio + extra */
+        .bio-section {
+            margin-bottom: 2rem;
+            padding: 0 0.2rem;
+        }
+
+        .bio-section h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-left: 4px solid #4f46e5;
+            padding-left: 1rem;
+        }
+
+        .bio-text {
+            color: #334155;
+            line-height: 1.5;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* courses chips */
+        .courses-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .course-chip {
+            background: #EEF2FF;
+            color: #1e1e4b;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .course-chip:hover {
+            background: #4f46e5;
+            color: white;
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* stats row */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            background: #F1F4FF;
+            border-radius: 1.8rem;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0 1.8rem;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #475569;
+            letter-spacing: 0.5px;
+        }
+
+        /* social links */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            margin-top: 1.2rem;
+            border-top: 1px solid #eef2ff;
+            padding-top: 1.8rem;
+        }
+
+        .social-icon {
+            background: #f1f4f9;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #2c3e66;
+            font-size: 1.2rem;
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #4f46e5;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -8px #4f46e570;
+        }
+
+        /* button */
+        .action-btn {
+            background: transparent;
+            border: 2px solid #4f46e5;
+            color: #4f46e5;
+            padding: 0.7rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+        }
+
+        .action-btn:hover {
+            background: #4f46e5;
+            color: white;
+            box-shadow: 0 10px 18px -8px #4f46e5;
+            transform: scale(0.98);
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c6f93;
+            margin-top: 1.2rem;
+            padding: 0 1rem 1rem;
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .student-name {
+                font-size: 2rem;
+            }
+            .card-content {
+                padding: 1.5rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .stats-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .card-header {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .student-name {
+                font-size: 1.8rem;
+            }
+            .semester-chip {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* custom scroll */
+        ::selection {
+            background: #4f46e5;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="student-card">
+            <!-- Header area with university context -->
+            <div class="card-header">
+                <div class="university-badge">
+                    <i class="fas fa-university" style="margin-right: 6px;"></i> University of Gujrat
+                </div>
+                <h1 class="student-name">Kinza Saleemi</h1>
+                <div class="student-title">
+                    <span><i class="fas fa-code"></i> Software Engineering</span>
+                    <span class="semester-chip"><i class="fas fa-calendar-alt"></i> Semester 04</span>
+                </div>
+            </div>
+
+            <!-- main content area -->
+            <div class="card-content">
+                <!-- Core details grid: university, department, semester, etc. -->
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="info-text">
+                            <h4>UNIVERSITY</h4>
+                            <p>University of Gujrat (UOG)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="info-text">
+                            <h4>DEPARTMENT</h4>
+                            <p class="dept-highlight">Software Engineering</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="info-text">
+                            <h4>CURRENT SEMESTER</h4>
+                            <p>4<sup>th</sup> Semester (Spring 2026)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-id-card"></i></div>
+                        <div class="info-text">
+                            <h4>STUDENT ID</h4>
+                            <p>UOG-SE-2404</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio and intro paragraph -->
+                <div class="bio-section">
+                    <h3><i class="fas fa-user-astronaut"></i> About Me</h3>
+                    <p class="bio-text">
+                        I'm Kinza Saleemi, a passionate Software Engineering student at the University of Gujrat, currently in my 4th semester. 
+                        I'm deeply interested in full-stack development, artificial intelligence, and creating elegant solutions for real-world problems. 
+                        Eager to learn, collaborate, and build impactful software that bridges innovation and usability.
+                    </p>
+                </div>
+
+                <!-- Current courses (semester 04 specific) -->
+                <div class="bio-section">
+                    <h3><i class="fas fa-book-open"></i> Semester 04 Courses</h3>
+                    <div class="courses-wrapper">
+                        <span class="course-chip"><i class="fas fa-database"></i> Database Systems</span>
+                        <span class="course-chip"><i class="fab fa-js"></i> Web Engineering</span>
+                        <span class="course-chip"><i class="fas fa-chart-line"></i> Software Design & Architecture</span>
+                        <span class="course-chip"><i class="fas fa-network-wired"></i> Computer Networks</span>
+                        <span class="course-chip"><i class="fas fa-calculator"></i> Discrete Structures</span>
+                        <span class="course-chip"><i class="fas fa-mobile-alt"></i> Mobile App Dev (Elective)</span>
+                    </div>
+                </div>
+
+                <!-- mini stats / achievements (motivational) -->
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-number">3.82</div>
+                        <div class="stat-label">CGPA / 4.0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Hackathons</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Attendance (Spring)</div>
+                    </div>
+                </div>
+
+                <!-- additional verification of department & semester (redundant but stylish) -->
+                <div style="background: #F5F7FF; border-radius: 1.5rem; padding: 0.8rem 1.2rem; margin: 1rem 0 0.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <i class="fas fa-check-circle" style="color:#4f46e5; font-size: 1.2rem;"></i>
+                        <span style="font-weight: 500;">Department of Software Engineering | <strong>Semester 04 · 2024-2028 Batch</strong></span>
+                    </div>
+                    <div>
+                        <i class="fas fa-map-marker-alt" style="color:#4f46e5;"></i> Gujrat, Pakistan
+                    </div>
+                </div>
+
+                <!-- social & connect area -->
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="#" class="social-icon" aria-label="Portfolio"><i class="fas fa-briefcase"></i></a>
+                </div>
+
+                <div class="btn-wrapper">
+                    <button class="action-btn" id="contactBtn"><i class="fas fa-paper-plane"></i> Get in touch</button>
+                </div>
+                <footer>
+                    <i class="far fa-copyright"></i> 2026 Kinza Saleemi — University of Gujrat, Software Engineering Department
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactive alert for "Get in touch" (shows student info again)
+        const contactBtn = document.getElementById('contactBtn');
+        if(contactBtn) {
+            contactBtn.addEventListener('click', () => {
+                alert("📧 kinza.saleemi@uog.edu.pk\n📍 Software Engineering Dept., University of Gujrat\n🎓 Semester 04 | Let's connect!");
+            });
+        }
+        // additional hover effect: stats numbers gentle pop? (optional fine)
+        const stats = document.querySelectorAll('.stat-number');
+        stats.forEach(stat => {
+            stat.addEventListener('mouseenter', function(e) {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = '0.2s';
+                this.style.display = 'inline-block';
+            });
+            stat.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
